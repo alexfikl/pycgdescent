@@ -105,7 +105,7 @@ requirements_txt:
 
 [doc("Update wrap files")]
 nanobind_wrap:
-    meson wrap update
+    meson wrap update robin-map
 
 [doc("Pin dependency versions to requirements.txt")]
 pin: nanobind_wrap requirements_txt requirements_test_txt requirements_build_txt

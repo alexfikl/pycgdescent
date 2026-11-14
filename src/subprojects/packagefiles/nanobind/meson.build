@@ -5,7 +5,7 @@ project(
     'src/version.py',
     check: true,
   ).stdout().split('\n')[0].strip(),
-  meson_version: '>=1.0.0',
+  meson_version: '>=0.63.0',
   default_options: [
     'cpp_std=c++17',
     'b_ndebug=if-release',
@@ -16,11 +16,11 @@ project(
 
 py_mod = import('python')
 py = py_mod.find_installation()
-py_dep = py.dependency()
 
 robin_map_dep = dependency(
   'tsl-robin-map',
   version: '>=1.4.0',
+  include_type: 'system',
 )
 
 incdir = include_directories('include')
@@ -36,6 +36,11 @@ endif
 
 # Discussion in WrapDB PR #1556 as to whether or not the following is necessary:
 # dep_compile_args += ['-fno-strict-aliasing']
+
+freethreaded = py.get_variable('Py_GIL_DISABLED', 0) != 0
+if freethreaded
+  dep_compile_args += ['-DNB_FREE_THREADED']
+endif
 
 if not get_option('debug')
   dep_compile_args += ['-DNB_COMPACT_ASSERTIONS']
