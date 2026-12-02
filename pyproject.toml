@@ -21,16 +21,15 @@ maintainers = [
 authors = [
     { name = "Alexandru Fikl", email = "alexfikl@gmail.com" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering",
     "Topic :: Utilities",
 ]
@@ -60,9 +59,9 @@ limited-api = true
 
 [tool.cibuildwheel]
 # NOTE: nanobind split mode builds a single stable-ABI (abi3) wheel per platform
-# that covers Python 3.10 and newer, so only the oldest version needs building.
+# that covers Python 3.12 and newer, so only the oldest version needs building.
 build = [
-    "cp310-*",
+    "cp312-*",
 ]
 build-frontend = "uv"
 test-command = "python -m pytest {project}/tests"
