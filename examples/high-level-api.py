@@ -32,7 +32,7 @@ class CallbackCache:
 
     def __call__(self, info: cg.CallbackInfo) -> int:
         self.alpha.append(info.alpha)
-        self.x.append(cast("cg.Array", info.x.copy()))
+        self.x.append(info.x.copy())
         self.f.append(info.f)
         self.g.append(la.norm(info.g, np.inf))
 
