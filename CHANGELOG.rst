@@ -1,3 +1,14 @@
+pycgdescent 0.12.2 (December 2, 2026)
+-------------------------------------
+
+**Dependencies**
+
+* Added official support for Python 3.15.
+
+**Maintenance**
+
+* Various maintenance updates (bumping CI dependencies, linting, fixing docs).
+
 pycgdescent 0.12.1 (August 22, 2026)
 -------------------------------------
 
