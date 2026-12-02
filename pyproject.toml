@@ -107,16 +107,16 @@ lint.select = [
     "W",   # flake8
 ]
 lint.ignore = [
-    "assert",                                    # assert
-    "exec-builtin",                              # exec-builtin
-    "import-outside-top-level",                  # import-outside-top-level
-    "magic-value-comparison",                    # magic-value-comparison
-    "module-import-not-at-top-of-file",          # module-import-not-at-top-of-file
-    "non-empty-init-module",                     # non-empty-init-module
-    "quoted-annotation",                         # quoted-annotation
-    "single-line-implicit-string-concatenation", # single-line-implicit-string-concatenation
-    "too-many-arguments",                        # too-many-arguments
-    "too-many-positional-arguments",             # too-many-positional
+    "assert",
+    "exec-builtin",
+    "import-outside-top-level",
+    "magic-value-comparison",
+    "module-import-not-at-top-of-file",
+    "non-empty-init-module",
+    "quoted-annotation",
+    "single-line-implicit-string-concatenation",
+    "too-many-arguments",
+    "too-many-positional-arguments",
 ]
 lint.exclude = [ "src/pycgdescent/_cg_descent.pyi" ]
 lint.flake8-quotes.docstring-quotes = "double"
@@ -137,6 +137,16 @@ files.extend-exclude = [
     "src/wrapper/*.h",
     "patches/*.patch",
 ]
+
+[tool.ty]
+rules.blanket-ignore-comment = "warn"
+rules.disjoint-cast = "warn"
+rules.dynamic-function-decorator-return = "error"
+rules.missing-override-decorator = "error"
+rules.missing-type-argument = "error"
+rules.truthiness-test-of-none-union = "error"
+rules.undefined-reveal = "ignore"
+rules.unused-ignore-comment = "ignore"
 
 [tool.pytest]
 ini_options.testpaths = "tests"
