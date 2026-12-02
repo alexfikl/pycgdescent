@@ -6,7 +6,7 @@ meson-python==0.22.1
     # via -r .ci/requirements-build.in
 ninja==1.13.2
     # via -r .ci/requirements-build.in
-packaging==26.3
+packaging==26.4
     # via
     #   meson-python
     #   pyproject-metadata
