@@ -40,23 +40,22 @@ import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from importlib import metadata
-from typing import Any, ClassVar, TypeAlias
+from typing import Any, ClassVar, override
 
 import numpy as np
-from typing_extensions import override
 
 import pycgdescent._cg_descent as _cg
 
 __version__ = metadata.version("pycgdescent")
 
 
-Float: TypeAlias = np.float32 | np.float64 | float
+type Float = np.float32 | np.float64 | float
 """Supported floating point number types."""
-Array: TypeAlias = np.ndarray[tuple[int], np.dtype[np.float64]]
+type Array = np.ndarray[tuple[int], np.dtype[np.float64]]
 """Supported vector (1D array) type."""
-Matrix: TypeAlias = np.ndarray[tuple[int, int], np.dtype[np.float64]]
+type Matrix = np.ndarray[tuple[int, int], np.dtype[np.float64]]
 """Supported matrix (2D array) type."""
-ArrayOrScalar: TypeAlias = Array | Float
+type ArrayOrScalar = Array | Float
 
 # {{{ wrap
 
@@ -597,17 +596,17 @@ STATUS_TO_MESSAGE = {
 
 # {{{ minimize
 
-FunType: TypeAlias = Callable[[Array], float]
+type FunType = Callable[[Array], float]
 """This callable takes the current guess ``x`` and returns the function value."""
-GradType: TypeAlias = Callable[[Array, Array], None]
+type GradType = Callable[[Array, Array], None]
 """This callable takes ``(g, x)`` as arguments. The array ``g`` is updated in
 place with the gradient at ``x``.
 """
-FunGradType: TypeAlias = Callable[[Array, Array], float]
+type FunGradType = Callable[[Array, Array], float]
 """This callable takes ``(g, x)`` as arguments and returns the function value.
 The array ``g`` needs to be updated in place with the gradient at ``x``.
 """
-CallbackType: TypeAlias = Callable[[CallbackInfo], int]
+type CallbackType = Callable[[CallbackInfo], int]
 """Setting the return value to `0` will stop the iteration."""
 
 
