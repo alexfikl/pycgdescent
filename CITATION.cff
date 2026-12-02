@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: pycgdescent
 abstract: Python wrapper for the CG_DESCENT conjugate gradient optimization library by Hager and Zhang.
-version: 0.12.1
+version: 0.13.0
 date-released: "2026-08-22"
 license:
   - MIT

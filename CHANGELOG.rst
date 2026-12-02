@@ -1,3 +1,10 @@
+pycgdescent 0.13.0 (December 2, 2026)
+-------------------------------------
+
+**Dependencies**
+
+* Bumped minimum Python version to 3.12.
+
 pycgdescent 0.12.2 (December 2, 2026)
 -------------------------------------
 
