@@ -12,5 +12,3 @@ pygments==2.21.0
     # via rich
 rich==15.0.0
     # via pycgdescent (pyproject.toml)
-typing-extensions==4.16.0
-    # via pycgdescent (pyproject.toml)

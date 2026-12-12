@@ -43,7 +43,7 @@ pytest==9.2.0
     # via
     #   pycgdescent (pyproject.toml:test)
     #   pytest-github-actions-annotate-failures
-pytest-github-actions-annotate-failures==0.4.2
+pytest-github-actions-annotate-failures==0.4.3
     # via pycgdescent (pyproject.toml:test)
 python-dateutil==4.0.0
     # via matplotlib
@@ -51,11 +51,9 @@ rich==15.0.0
     # via
     #   pycgdescent (pyproject.toml)
     #   pycgdescent (pyproject.toml:test)
-ruff==0.17.6
+ruff==0.17.7
     # via pycgdescent (pyproject.toml:test)
-ty==1.0.0
+ty==1.4.0
     # via pycgdescent (pyproject.toml:test)
-typing-extensions==4.16.0
-    # via pycgdescent (pyproject.toml)
 tzdata==2026.6
     # via python-dateutil
