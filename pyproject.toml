@@ -105,15 +105,15 @@ lint.select = [
 ]
 lint.ignore = [
     "assert",
-    "exec-builtin",
+    "exec",
     "import-outside-top-level",
     "magic-value-comparison",
     "module-import-not-at-top-of-file",
     "non-empty-init-module",
     "quoted-annotation",
     "single-line-implicit-string-concatenation",
-    "too-many-arguments",
-    "too-many-positional-arguments",
+    "too-many-parameters",
+    "too-many-positional-parameters",
 ]
 lint.exclude = [ "src/pycgdescent/_cg_descent.pyi" ]
 lint.flake8-quotes.docstring-quotes = "double"
