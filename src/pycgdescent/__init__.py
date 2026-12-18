@@ -40,11 +40,14 @@ import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from importlib import metadata
-from typing import Any, ClassVar, override
+from typing import TYPE_CHECKING, Any, ClassVar, Self, override
 
 import numpy as np
 
 import pycgdescent._cg_descent as _cg
+
+if TYPE_CHECKING:
+    from types import TracebackType
 
 __version__ = metadata.version("pycgdescent")
 
@@ -776,7 +779,7 @@ class Timer:
         is only valid after exiting the context manager.
         """
 
-    def __enter__(self) -> Timer:
+    def __enter__(self) -> Self:
         import time
 
         self.t_start = time.perf_counter()
@@ -785,7 +788,12 @@ class Timer:
 
         return self
 
-    def __exit__(self, exc_type: Any, exc_value: Any, traceback: Any) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
         import time
 
         self.t_end = time.perf_counter()
