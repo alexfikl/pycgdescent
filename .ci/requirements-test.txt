@@ -12,7 +12,7 @@ iniconfig==2.3.1
     # via pytest
 kiwisolver==1.5.1
     # via matplotlib
-markdown-it-py==4.3.0
+markdown-it-py==4.4.0
     # via rich
 matplotlib==3.11.2
     # via pycgdescent (pyproject.toml:test)
@@ -37,7 +37,7 @@ pygments==2.21.0
     # via
     #   pytest
     #   rich
-pyparsing==3.3.3
+pyparsing==3.3.4
     # via matplotlib
 pytest==9.2.0
     # via
@@ -51,9 +51,9 @@ rich==15.0.0
     # via
     #   pycgdescent (pyproject.toml)
     #   pycgdescent (pyproject.toml:test)
-ruff==0.17.7
+ruff==0.17.8
     # via pycgdescent (pyproject.toml:test)
-ty==1.4.0
+ty==1.5.0
     # via pycgdescent (pyproject.toml:test)
 tzdata==2026.6
     # via python-dateutil
