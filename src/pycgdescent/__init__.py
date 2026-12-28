@@ -39,7 +39,6 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from importlib import metadata
 from typing import TYPE_CHECKING, Any, ClassVar, Self, override
 
 import numpy as np
@@ -48,8 +47,6 @@ import pycgdescent._cg_descent as _cg
 
 if TYPE_CHECKING:
     from types import TracebackType
-
-__version__ = metadata.version("pycgdescent")
 
 
 type Float = np.float32 | np.float64 | float
