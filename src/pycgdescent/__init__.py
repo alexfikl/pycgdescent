@@ -49,7 +49,7 @@ if TYPE_CHECKING:
     from types import TracebackType
 
 
-type Float = np.float32 | np.float64 | float
+type Float = np.float64 | float
 """Supported floating point number types."""
 type Array = np.ndarray[tuple[int], np.dtype[np.float64]]
 """Supported vector (1D array) type."""
@@ -68,10 +68,10 @@ cg_parameter = _cg.cg_parameter
 def cg_descent(
     x: Array,
     grad_tol: float,
-    value: Callable[[Array], float],
+    value: Callable[[Array], Float],
     grad: Callable[[Array, Array], None],
     *,
-    valgrad: Callable[[Array, Array], float] | None = None,
+    valgrad: Callable[[Array, Array], Float] | None = None,
     callback: Callable[[_cg.cg_iter_stats], int] | None = None,
     work: Array | None = None,
     param: _cg.cg_parameter | None = None,
@@ -596,13 +596,13 @@ STATUS_TO_MESSAGE = {
 
 # {{{ minimize
 
-type FunType = Callable[[Array], float]
+type FunType = Callable[[Array], Float]
 """This callable takes the current guess ``x`` and returns the function value."""
 type GradType = Callable[[Array, Array], None]
 """This callable takes ``(g, x)`` as arguments. The array ``g`` is updated in
 place with the gradient at ``x``.
 """
-type FunGradType = Callable[[Array, Array], float]
+type FunGradType = Callable[[Array, Array], Float]
 """This callable takes ``(g, x)`` as arguments and returns the function value.
 The array ``g`` needs to be updated in place with the gradient at ``x``.
 """
@@ -659,7 +659,7 @@ def allocate_work_for(options: OptimizeOptions, n: int, dtype: Any = None) -> Ar
 
 
 def minimize(
-    fun: Callable[[Array], float],
+    fun: Callable[[Array], Float],
     x0: Array,
     *,
     jac: GradType,

@@ -259,25 +259,27 @@ class cg_iter_stats:
 
 def cg_default(arg: cg_parameter, /) -> None: ...
 def cg_descent(
-    x: NDArray[numpy.float64],
+    x: Annotated[NDArray[numpy.float64], dict(order="C")],
     grad_tol: float,
     param: cg_parameter | None,
-    value: Callable[[Annotated[NDArray[numpy.float64], dict(writable=False)]], float],
+    value: Callable[
+        [Annotated[NDArray[numpy.float64], dict(order="C", writable=False)]], float
+    ],
     grad: Callable[
         [
-            NDArray[numpy.float64],
-            Annotated[NDArray[numpy.float64], dict(writable=False)],
+            Annotated[NDArray[numpy.float64], dict(order="C")],
+            Annotated[NDArray[numpy.float64], dict(order="C", writable=False)],
         ],
         None,
     ],
     valgrad: Callable[
         [
-            NDArray[numpy.float64],
-            Annotated[NDArray[numpy.float64], dict(writable=False)],
+            Annotated[NDArray[numpy.float64], dict(order="C")],
+            Annotated[NDArray[numpy.float64], dict(order="C", writable=False)],
         ],
         float,
     ]
     | None,
     callback: Callable[[cg_iter_stats], int] | None,
-    work: NDArray[numpy.float64] | None,
-) -> tuple[NDArray[numpy.float64], cg_stats, int]: ...
+    work: Annotated[NDArray[numpy.float64], dict(order="C")] | None,
+) -> tuple[Annotated[NDArray[numpy.float64], dict(order="C")], cg_stats, int]: ...

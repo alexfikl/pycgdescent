@@ -147,7 +147,7 @@ def plot_rosenbrock_solution(
 
     x1d = np.linspace(-4.0, 4.0, 128)
     xy = np.stack(np.meshgrid(x1d, x1d))
-    z = fun(xy, a=a, b=b)
+    z = fun(xy, a=a, b=b)  # ty: ignore[invalid-argument-type]
 
     ax = fig.gca()
     c = ax.contourf(xy[0], xy[1], z, levels=48, linestyles="dashed", cmap="viridis")
