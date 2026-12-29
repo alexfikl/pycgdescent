@@ -20,7 +20,7 @@ mdurl==0.1.2
     # via markdown-it-py
 nanobind-backend==1.0.0
     # via pycgdescent (pyproject.toml)
-numpy==2.5.5
+numpy==2.6.0
     # via
     #   pycgdescent (pyproject.toml)
     #   contourpy
@@ -33,7 +33,7 @@ pillow==13.0.0
     # via matplotlib
 pluggy==1.7.0
     # via pytest
-pygments==2.21.0
+pygments==2.21.1
     # via
     #   pytest
     #   rich
