@@ -645,17 +645,14 @@ def min_work_size(options: OptimizeOptions, n: int) -> int:
     return (m + 6) * n + (3 * m + 9) * m + 5
 
 
-def allocate_work_for(options: OptimizeOptions, n: int, dtype: Any = None) -> Array:
+def allocate_work_for(options: OptimizeOptions, n: int) -> Array:
     """
     Allocate a *work* array of a recommended size.
 
     :param options: options used for the optimization
     :param n: input size.
     """
-    if dtype is None:
-        dtype = np.dtype(np.float64)
-
-    return np.empty(min_work_size(options, n), dtype=dtype)
+    return np.empty(min_work_size(options, n), dtype=np.float64)
 
 
 def minimize(
