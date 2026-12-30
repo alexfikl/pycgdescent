@@ -23,21 +23,36 @@ def test_optimize_options() -> None:
     options = cg.OptimizeOptions()
 
     with pytest.raises(AttributeError):
-        options.printLevel = 2
+        options.PrintLevel = 2
 
-    options = options.replace(printLevel=2)
-    assert options.printLevel == 2  # ty: ignore[missing-attribute]
+    options = options.replace(PrintLevel=2)
+    assert options.PrintLevel == 2
 
+    original_step = options.step
     options2 = options.replace(step=1.0)
     logger.info("\n%s", options2.pretty())
-    assert (options2.step - 1.0) < 1.0e-15
-    assert options2.printLevel == 2  # ty: ignore[missing-attribute]
+    assert options2.step == pytest.approx(1.0)
+    assert options2.PrintLevel == 2
+    assert options.step == original_step
 
     logger.info("\n%s", options)
     logger.info("\n")
     logger.info("\n%s", options2)
     logger.info("\n")
     logger.info("\n%s", options2.pretty())
+
+
+def test_replace_after_parameter_reset() -> None:
+    """Replacing one option must preserve changes made by the native library."""
+    options = cg.OptimizeOptions(PrintLevel=2, step=0.5)
+    cg._cg.cg_default(options)
+
+    original_maxit = options.maxit
+    updated = options.replace(maxit=25)
+    assert updated.PrintLevel == options.PrintLevel
+    assert updated.step == options.step
+    assert updated.maxit == 25
+    assert options.maxit == original_maxit
 
 
 # }}}

@@ -39,7 +39,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, ClassVar, Self, override
+from typing import TYPE_CHECKING, Any, Self, override
 
 import numpy as np
 
@@ -89,14 +89,11 @@ def cg_descent(
 # {{{ options
 
 
-def _getmembers(obj: object) -> list[str]:
-    import inspect
-
-    return [
-        m
-        for m in dir(obj)
-        if not m.startswith("__") and not inspect.ismethod(getattr(obj, m))
-    ]
+_PARAMETER_NAMES = frozenset(
+    name
+    for name, attr in vars(_cg.cg_parameter).items()
+    if isinstance(attr, property) and attr.fset is not None
+)
 
 
 def _stringify_dict(d: dict[str, Any]) -> str:
@@ -449,44 +446,42 @@ class OptimizeOptions(_cg.cg_parameter):
         Tolerance used to determine if the cost can be treated as quadratic.
     """
 
-    _changes: ClassVar[dict[str, Any]] = {}
-
     def __init__(self, **kwargs: Any) -> None:
         super().__init__()
 
         for k, v in kwargs.items():
             object.__setattr__(self, k, v)
 
-        object.__setattr__(self, "_changes", kwargs)
-
     @override
     def __setattr__(self, k: str, v: Any) -> None:
         raise AttributeError(f"Cannot assign to {k!r}.")
 
-    def replace(self, **changes: Any) -> "OptimizeOptions":
-        """Creates a new instance of the same type as *self*, replacing the
-        fields with values from *changes*.
+    def _asdict(self) -> dict[str, Any]:
+        # Native parameters live in the C struct, while Python attributes live
+        # in the instance dictionary.
+        names = _PARAMETER_NAMES | vars(self).keys()
+        return {name: getattr(self, name) for name in sorted(names)}
+
+    def replace(self, **changes: Any) -> Self:
+        """Copy the current parameter values, including any changes made by
+        the native library, and override the fields specified in *changes*.
 
         :arg changes: a :class:`dict` of new option values.
         """
-        # FIXME: this should just do a deep copy object instead of keeping track
-        # of the changes in all instances :(
-        kwargs = self._changes.copy()
+        kwargs = self._asdict()
         kwargs.update(changes)
 
         return type(self)(**kwargs)
 
     @override
     def __repr__(self) -> str:
-        attrs = {k: getattr(self, k) for k in _getmembers(self) if k != "_changes"}
-        return f"{type(self).__name__}<{attrs}>"
+        return f"{type(self).__name__}<{self._asdict()}>"
 
     def pretty(self) -> str:
         """
         :returns: a string representation of the options in a table.
         """
-        attrs = {k: getattr(self, k) for k in _getmembers(self) if k != "_changes"}
-        return _stringify_dict(attrs)
+        return _stringify_dict(self._asdict())
 
 
 # }}}
